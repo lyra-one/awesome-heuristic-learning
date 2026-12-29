@@ -1,23 +1,69 @@
-# Awesome Heuristic Learning [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+<div align="center">
 
-[English](README.md) | [简体中文](README_zh.md)
+<img src="assets/logo.png" width="76" height="76" alt="Awesome Heuristic Learning Logo" />
 
-A curated list of foundational essays, papers, benchmarks, sub-kilobyte code classifiers, and open-source **Heuristic Learning (HL)** / **Heuristic System (HS)** implementations — evolving executable, interpretable, zero-weight (or ultra-compact) code policies using coding agents and verifiable feedback loops instead of gradient descent.
+# Awesome Heuristic Learning
 
-> **What is Heuristic Learning?**  
-> Instead of updating neural network weights via backpropagation, a coding agent iteratively edits executable code (rules, detectors, controllers, parsers, strategies) against fixed evaluators, regression suites, and error traces — turning previously unmaintainable heuristics into continuously evolving **Heuristic Systems**.
+**A curated directory of Heuristic Learning (HL) & Heuristic System (HS) essays, papers, benchmarks, sub-kilobyte classifiers, and zero-weight code-evolution projects.**
 
-## Contents
+[![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
+[![Domains](https://img.shields.io/badge/Domains-6%20Active-EA580C.svg?style=flat-square)](#at-a-glance)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-16A34A.svg?style=flat-square)](CONTRIBUTING.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-18181B.svg?style=flat-square)](LICENSE)
 
-- [Foundational Essays & Paradigm](#foundational-essays--paradigm)
-- [Web, NLP & Document Extraction](#web-nlp--document-extraction)
-- [Sub-Kilobyte Classifiers & Code-Golf ML](#sub-kilobyte-classifiers--code-golf-ml)
-- [Biology, Medicine & Science](#biology-medicine--science)
-- [Computer Vision, Games & Reasoning](#computer-vision-games--reasoning)
-- [Control, Robotics, Combinatorial Optimization & Quant](#control-robotics-combinatorial-optimization--quant)
-- [Adjacent: Weight-Space Programming](#adjacent-weight-space-programming)
-- [Related Curated Lists](#related-curated-lists)
-- [Contributing](#contributing)
+**English** · [简体中文](README_zh.md)
+
+[At a Glance](#at-a-glance) · [Foundational](#foundational-essays--paradigm) · [Sub-KB Code-Golf](#sub-kilobyte-classifiers--code-golf-ml) · [Domains](#web-nlp--document-extraction) · [Related Lists](#related-curated-lists) · [Contributing](#contributing)
+
+</div>
+
+<br />
+
+<div align="center">
+  <img src="assets/hero_banner.png" width="100%" alt="Heuristic Learning Closed-Loop Paradigm and Curated Ecosystem Map" />
+</div>
+
+<br />
+
+## Why Heuristic Learning
+
+Instead of updating black-box neural network weights via backpropagation, a coding agent iteratively edits executable source code — rules, parsers, controllers, detectors, and strategies — against fixed evaluators, regression suites, and error traces.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>Zero-Weight &amp; Sub-KB</h3>
+      Policies compile down to plain, human-readable source code — from <strong>365-byte</strong> robotics controllers to <strong>12.65 KB</strong> HTML5 clippers — fully auditable line by line.
+    </td>
+    <td width="33%" valign="top">
+      <h3>Verifiable Closed-Loop</h3>
+      Every edit is driven by concrete failure diffs and deterministic evaluators rather than stochastic gradient steps, turning brittle scripts into evolving <strong>Heuristic Systems</strong>.
+    </td>
+    <td width="33%" valign="top">
+      <h3>Regression-Testable</h3>
+      Bug fixes and edge-case patches lock in via unit tests and held-out suites, enabling continual improvement without catastrophic forgetting.
+    </td>
+  </tr>
+</table>
+
+---
+
+## At a Glance
+
+| Project | Domain | Key Idea / Verified Highlight | Type |
+| :--- | :--- | :--- | :---: |
+| [learning-beyond-gradients](https://github.com/Trinkle23897/learning-beyond-gradients) | Paradigm | Foundational essay defining Heuristic Learning (HL) & Heuristic Systems (HS) | Essay |
+| [beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) | Paradigm | ImageNet-1K 66.0% (0 NN), CIFAR-100 81.15% (1.7 KB), 19×19 Go, 365B Unitree hand | Study |
+| [hl-webxtract](https://github.com/lyra-one/hl-webxtract) | Web & NLP | Pure JS HTML5 parser & Markdown clipper (`12.65 KB` gzip-9, 37 gens, 0 deps) + ClipBench-20 | System |
+| [unitree (`365b.py`)](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) | Sub-KB / Robotics | 365-byte pure Python pen-spinning policy (`89.2%` on 1,024 drops; `90.1%` in 8s adapt) | Policy |
+| [mnist-golf-1000](https://github.com/jphilleo/mnist-golf-1000) | Sub-KB Code-Golf | Philleo-993: 993-byte compressed Python MNIST classifier (`99.25%` test acc) | Classifier |
+| [fluid-heuristic-learning](https://github.com/DonsetPG/fluid-heuristic-learning) | Bio / Science | Reproducible HL across 13 FluidGym & BEACON benchmarks ([arXiv:2607.11565](https://arxiv.org/html/2607.11565v1)) | Paper + Code |
+| [medical-heuristic-learning](https://github.com/MPU-Li-OmicsLab/medical-heuristic-learning) | Medicine | Auditable white-box clinical decision rules for small-sample, imbalanced tabular data | Framework |
+| [polyphony-arc-3](https://github.com/Mininglamp-AI/polyphony-arc-3) | Reasoning | Training-free ARC-AGI-3 Heuristic System solver growing code, tests & verifiers | Agent |
+| [AAArena](https://github.com/THU-CST-SAST/AAArena) | Games / Eval | 12-game coding-agent evaluation suite with official Codex & Claude Code harnesses | Benchmark |
+| [hl-quant](https://github.com/toddwyl/hl-quant) | Quant Finance | Minimalist `Probe -> Diagnose -> Propose -> Patch -> Evaluate -> Decide` backtest loop | Framework |
+
+---
 
 ## Foundational Essays & Paradigm
 
@@ -49,7 +95,7 @@ A curated list of foundational essays, papers, benchmarks, sub-kilobyte code cla
 - [xisen-w/hl-imagenet](https://github.com/xisen-w/hl-imagenet) — **HL-ImageNet**: Experimenting with Heuristic Learning for static image classification without neural networks, analyzing the memorization vs. generalization boundary of symbolic vision rules.
 - [Mininglamp-AI/polyphony-arc-3](https://github.com/Mininglamp-AI/polyphony-arc-3) — **Polyphony Agent**: a training-free ARC-AGI-3 Heuristic System solver running on small open models, growing code, traces, tests, planners, and verifiers during play.
 - [THU-CST-SAST/AAArena](https://github.com/THU-CST-SAST/AAArena) — 12-game coding-agent evaluation suite with official Codex and Claude Code harnesses for long-running heuristic policy evolution.
-- [zpjbtdjm/pong-heuristic-learning](https://github.com/zpjbtdjm/pong-heuristic-learning) — Atari Pong heuristic learning experiment achieving a 30–0 evaluation record across 100 Codex-guided code iterations.
+- [zpjbtdjm/pong-heuristic-learning](https://github.com/zpjbtdjm/pong-heuristic-learning) — Atari Pong heuristic learning experiment achieving a `30–0` evaluation record across 100 Codex-guided code iterations.
 
 ## Control, Robotics, Combinatorial Optimization & Quant
 
@@ -70,6 +116,10 @@ A curated list of foundational essays, papers, benchmarks, sub-kilobyte code cla
 - [CIAM-Group/awesome-llm4aad](https://github.com/CIAM-Group/awesome-llm4aad) — LLM for Automated Algorithm Design (EoH, CoupleEvo, etc.).
 - [ai4co/awesome-fm4co](https://github.com/ai4co/awesome-fm4co) — Foundation models and LLM-driven heuristic evolution for combinatorial optimization.
 
+---
+
 ## Contributing
 
-Pull requests are very welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding new Heuristic Learning papers, benchmarks, or open-source systems.
+Pull requests are very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding new Heuristic Learning papers, benchmarks, or open-source systems.
+
+Released under the [MIT License](LICENSE).

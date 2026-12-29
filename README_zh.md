@@ -1,11 +1,69 @@
-# Awesome Heuristic Learning（启发式学习精选清单） [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+<div align="center">
 
-[English](README.md) | [简体中文](README_zh.md)
+<img src="assets/logo.png" width="76" height="76" alt="Awesome Heuristic Learning Logo" />
 
-精选整理 **Heuristic Learning（启发式学习，HL）** 与 **Heuristic System（启发式系统，HS）** 方向的奠基文章、论文、评测基准、亚千字节代码分类器与开源工程实现——用 Coding Agent 与可验证反馈闭环直接演化可执行、可解释、零权重（或极紧凑）的代码策略，而非依赖反向传播更新神经网络参数。
+# Awesome Heuristic Learning
 
-> **什么是 Heuristic Learning？**  
-> 不再通过梯度下降更新黑盒权重，而是由 Coding Agent 根据固定评估器、回归测试集和错误日志持续修改可执行代码（规则、检测器、控制器、解析器、交易策略等），将过去难以维护的启发式规则转化为可持续迭代的 **Heuristic System**。
+**精选整理 Heuristic Learning（启发式学习，HL）与 Heuristic System（启发式系统，HS）方向的奠基文章、论文、评测基准、亚千字节代码分类器与零权重代码演化开源项目。**
+
+[![Awesome](https://awesome.re/badge-flat2.svg)](https://awesome.re)
+[![Domains](https://img.shields.io/badge/领域覆盖-6%20大方向-EA580C.svg?style=flat-square)](#生态总览)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-16A34A.svg?style=flat-square)](CONTRIBUTING.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-18181B.svg?style=flat-square)](LICENSE)
+
+[English](README.md) · **简体中文**
+
+[生态总览](#生态总览) · [奠基文章](#奠基文章与范式) · [亚千字节与 Code-Golf](#亚千字节分类器与-code-golf-ml) · [分领域目录](#webnlp-与文档提取) · [相关清单](#相关精选清单) · [参与贡献](#参与贡献)
+
+</div>
+
+<br />
+
+<div align="center">
+  <img src="assets/hero_banner.png" width="100%" alt="Heuristic Learning 闭环范式与生态图谱" />
+</div>
+
+<br />
+
+## 什么是 Heuristic Learning
+
+不再通过反向传播更新黑盒神经网络权重，而是由 Coding Agent 根据固定评估器、回归测试集与错误日志持续修改可执行代码（规则、解析器、控制器、检测器、交易策略等），将传统难以维护的启发式脚本演化为可验证、可持续迭代的 **Heuristic System**。
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>零权重 · 亚千字节极致紧凑</h3>
+      最终产物是可直接阅读与审查的源码——从 <strong>365 字节</strong>灵巧手控制器到 <strong>12.65 KB</strong> 网页剪藏器，全白盒可审计。
+    </td>
+    <td width="33%" valign="top">
+      <h3>可验证闭环演化</h3>
+      每次迭代由具体失败样例与确定性评测指标驱动，直接定位边界条件并修补逻辑，而非盲目调参。
+    </td>
+    <td width="33%" valign="top">
+      <h3>可回归测试的持续学习</h3>
+      新增规则与边界修复沉淀为单元测试与留出集回归门禁，持续演化且不发生灾难性遗忘。
+    </td>
+  </tr>
+</table>
+
+---
+
+## 生态总览
+
+| 项目 | 领域 | 核心思路 / 已验证亮点 | 类型 |
+| :--- | :--- | :--- | :---: |
+| [learning-beyond-gradients](https://github.com/Trinkle23897/learning-beyond-gradients) | 范式奠基 | 提出 Heuristic Learning (HL) 与 Heuristic System (HS) 概念的奠基长文 | 长文 |
+| [beating-neural-nets](https://github.com/Trinkle23897/beating-neural-nets) | 范式实证 | 无 NN 实现 ImageNet-1K 66.0%、1.7 KB CIFAR-100 81.15%、19×19 围棋与 365B 宇树转笔 | 实证 |
+| [hl-webxtract](https://github.com/lyra-one/hl-webxtract) | Web 与 NLP | 37 代演化的纯 JS HTML5 解析与 Markdown 剪藏器（`12.65 KB` gzip-9，零依赖）+ ClipBench-20 | 系统 |
+| [unitree (`365b.py`)](https://github.com/Trinkle23897/beating-neural-nets/tree/main/unitree) | 亚千字节 / 机器人 | 365 字节纯 Python 灵巧手接笔转笔策略（1,024 次下落通过 `89.2%`，8 秒适配达 `90.1%`） | 策略 |
+| [mnist-golf-1000](https://github.com/jphilleo/mnist-golf-1000) | 亚千字节分类 | Philleo-993：993 字节压缩 Python MNIST 分类器（官方测试集 `99.25%` 准确率） | 分类器 |
+| [fluid-heuristic-learning](https://github.com/DonsetPG/fluid-heuristic-learning) | 生物与科学 | 13 个 FluidGym & BEACON 流体控制基准的可复现 HL 协议（[arXiv:2607.11565](https://arxiv.org/html/2607.11565v1)） | 论文+代码 |
+| [medical-heuristic-learning](https://github.com/MPU-Li-OmicsLab/medical-heuristic-learning) | 医疗表格 | 面向小样本、类别不平衡与临床可审计需求的白盒决策规则持续学习框架 | 框架 |
+| [polyphony-arc-3](https://github.com/Mininglamp-AI/polyphony-arc-3) | 推理智能体 | 面向 ARC-AGI-3 的免训练启发式系统求解器，在交互中生长代码、测试与验证器 | Agent |
+| [AAArena](https://github.com/THU-CST-SAST/AAArena) | 游戏评测 | 12 款游戏的 Coding Agent 评测套件，内置官方 Codex 与 Claude Code harness | 基准 |
+| [hl-quant](https://github.com/toddwyl/hl-quant) | 量化金融 | 基于固定回测器的 `Probe -> Diagnose -> Propose -> Patch -> Evaluate -> Decide` 演化闭环 | 框架 |
+
+---
 
 ## 奠基文章与范式
 
@@ -14,7 +72,7 @@
 
 ## Web、NLP 与文档提取
 
-- [lyra-one/hl-webxtract](https://github.com/lyra-one/hl-webxtract) — 经过 37 代启发式学习演化的零依赖、零权重纯 JavaScript 网页正文、Markdown 与元数据提取器（gzip-9 仅 12.65 KB，较量化 GBDT 快 3–4 倍），附带 Chrome MV3 剪藏插件（支持知乎/X 单条回答拾取与微信公众号原生解析）、CLI、npm 包及开源评测集 ClipBench-20。
+- [lyra-one/hl-webxtract](https://github.com/lyra-one/hl-webxtract) — 经过 37 代启发式学习演化的零依赖、零权重纯 JavaScript 网页正文、Markdown 与元数据提取器（gzip-9 仅 `12.65 KB`，较量化 GBDT 快 3–4 倍），附带 Chrome MV3 剪藏插件（支持知乎/X 单条回答拾取与微信公众号原生解析）、CLI、npm 包及开源评测集 ClipBench-20。
 
 ## 亚千字节分类器与 Code-Golf ML
 
@@ -37,7 +95,7 @@
 - [xisen-w/hl-imagenet](https://github.com/xisen-w/hl-imagenet) — **HL-ImageNet**：在不使用神经网络的前提下，用启发式学习演化符号化图像分类器，并系统分析符号视觉规则的记忆与泛化边界。
 - [Mininglamp-AI/polyphony-arc-3](https://github.com/Mininglamp-AI/polyphony-arc-3) — **Polyphony Agent**：面向 ARC-AGI-3 的免训练启发式系统求解器，基于小参数开源模型在交互中持续生长代码、测试、规划器与验证器。
 - [THU-CST-SAST/AAArena](https://github.com/THU-CST-SAST/AAArena) — 涵盖 12 款游戏的 Coding Agent 评测套件，内置官方 Codex 与 Claude Code harness。
-- [zpjbtdjm/pong-heuristic-learning](https://github.com/zpjbtdjm/pong-heuristic-learning) — Atari Pong 启发式学习实验，经 100 轮 Codex 引导迭代达成 30–0 全胜评估成绩。
+- [zpjbtdjm/pong-heuristic-learning](https://github.com/zpjbtdjm/pong-heuristic-learning) — Atari Pong 启发式学习实验，经 100 轮 Codex 引导迭代达成 `30–0` 全胜评估成绩。
 
 ## 控制、机器人、组合优化与量化
 
@@ -58,6 +116,10 @@
 - [CIAM-Group/awesome-llm4aad](https://github.com/CIAM-Group/awesome-llm4aad) — LLM 自动化算法设计（EoH、CoupleEvo 等）。
 - [ai4co/awesome-fm4co](https://github.com/ai4co/awesome-fm4co) — 面向组合优化的基础模型与 LLM 启发式演化论文列表。
 
+---
+
 ## 参与贡献
 
-欢迎提交 Pull Request 补充新的启发式学习论文、基准测试或开源系统，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎提交 Pull Request 补充新的启发式学习论文、评测基准或开源系统，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+基于 [MIT License](LICENSE) 开源。
